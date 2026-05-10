@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>work</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .box {
+      text-align: center;
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 32px;
+    }
+
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 0 15px rgba(59,130,246,0.5);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #2563eb;
+    }
+
+    .note {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Goofy:Blank</h1>
+
+    <button onclick="setCustomGoof()">
+      Set Custom:Goof
+    </button>
+
+    <br><br>
+
+    <button onclick="launchGoof()">
+      Open Goofy Blank
+    </button>
+  </div>
+
+  <div class="note">
+    made by goofyboy542 NOTE:this makes it so your screen cant be seen
+  </div>
+
+<script>
+
+let customURL = "https://example.com";
+
+function setCustomGoof() {
+  let url = prompt("Enter website URL so i can goof it (might not work all the times):");
+
+  if (url) {
+    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+      url = "https://" + url;
+    }
+
+    customURL = url;
+    alert("now open your goofed link!");
+  }
+}
+
+function launchGoof() {
+
+  // check if no link is set
+  if (!customURL || customURL.trim() === "") {
+    alert("There is no link to goof!");
+    return;
+  }
+
+  let win = window.open("about:blank", "_blank");
+
+  win.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Goofed link</title>
+      <style>
+        html, body {
+          margin: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          background: black;
+        }
+        iframe {
+          width: 100%;
+          height: 100%;
+          border: none;
+        }
+      </style>
+    </head>
+    <body>
+      <iframe src="${customURL}"></iframe>
+    </body>
+    </html>
+  `);
+
+  location.href = "goofed:blank";
+}
+
+</script>
+
+</body>
+</html>
